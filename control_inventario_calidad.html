@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Control de Inventario y Calidad de Productos (FR-IN-SI-CC-07) - Palmatec</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary-blue: #004085;
+      --primary-dark: #002752;
+      --accent-green: #76BC21;
+      --accent-green-hover: #619c1b;
+      --bg-light: #F8FAFC;
+      --card-bg: #FFFFFF;
+      --text-dark: #1E293B;
+      --text-muted: #64748B;
+      --border-color: #E2E8F0;
+      --shadow-lg: 0 10px 25px -5px rgba(0,0,0,0.08);
+      --radius: 10px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+      line-height: 1.5;
+    }
+
+    header {
+      background: #fff;
+      padding: 1.1rem 2rem;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    header img {
+      height: 48px;
+      object-fit: contain;
+    }
+    .logo-fallback {
+      font-weight: 800;
+      font-size: 1.35rem;
+      color: var(--primary-blue);
+      letter-spacing: 0.5px;
+      display: none;
+      align-items: center;
+    }
+    .header-title {
+      font-size: 1.1rem;
+      color: var(--primary-blue);
+      font-weight: 600;
+    }
+    .header-badges {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .doc-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      background: #F1F5F9;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-weight: 500;
+    }
+
+    .hero-banner-container {
+      width: 100%;
+      height: 210px;
+      position: relative;
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-blue) 100%);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-pattern {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background-image: radial-gradient(rgba(255,255,255,0.12) 1px, transparent 1px);
+      background-size: 24px 24px;
+      opacity: 0.6;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      color: #fff;
+      padding: 0 1.5rem;
+    }
+    .hero-content h1 {
+      font-size: 1.85rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .main-container {
+      max-width: 1480px;
+      margin: -2.2rem auto 4rem;
+      padding: 0 1.5rem;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      padding: 1.75rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border-color);
+    }
+    .card-header-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .card h3 {
+      color: var(--primary-blue);
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+    @media (max-width: 1024px) {
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .grid-4, .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .form-group { margin-bottom: 0.85rem; }
+    .form-group:last-child { margin-bottom: 0; }
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.8rem;
+      margin-bottom: 0.35rem;
+      color: var(--text-dark);
+    }
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    input[type="time"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      font-size: 0.86rem;
+      font-family: inherit;
+      background-color: #FFFFFF;
+      color: var(--text-dark);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input[readonly] {
+      background-color: #F1F5F9;
+      color: var(--primary-dark);
+      font-weight: 600;
+    }
+    textarea {
+      resize: vertical;
+      min-height: 95px;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary-blue);
+      box-shadow: 0 0 0 3px rgba(0, 64, 133, 0.15);
+    }
+
+    .btn {
+      background-color: var(--accent-green);
+      color: #FFFFFF;
+      font-weight: 600;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.2s;
+    }
+    .btn:hover { background-color: var(--accent-green-hover); }
+    .btn-secondary { background-color: #64748B; color: #fff; }
+    .btn-secondary:hover { background-color: #475569; }
+    .btn-outline {
+      background-color: #EFF6FF;
+      color: var(--primary-blue);
+      border: 1px solid #BFDBFE;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+    }
+    .btn-outline:hover { background-color: #DBEAFE; }
+    .btn-danger-sm {
+      background-color: #FEE2E2;
+      color: #B91C1C;
+      border: 1px solid #FECACA;
+      padding: 5px 9px;
+      font-size: 0.78rem;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .btn-danger-sm:hover { background-color: #FECACA; }
+
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+    }
+    table.control-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      min-width: 1120px;
+    }
+    table.control-table th {
+      background: #F1F5F9;
+      color: var(--text-dark);
+      padding: 8px 6px;
+      font-weight: 700;
+      border: 1px solid var(--border-color);
+      text-align: center;
+      font-size: 0.76rem;
+      line-height: 1.25;
+    }
+    table.control-table th.group-cpo {
+      background: #EFF6FF;
+      color: var(--primary-dark);
+    }
+    table.control-table td {
+      padding: 5px 5px;
+      border: 1px solid var(--border-color);
+      text-align: center;
+      vertical-align: middle;
+    }
+    table.control-table td input {
+      padding: 6px 6px;
+      font-size: 0.82rem;
+    }
+    table.control-table td.label-cell {
+      text-align: left;
+      font-weight: 600;
+      background: #F8FAFC;
+      color: var(--text-dark);
+      padding: 6px 10px;
+      white-space: nowrap;
+    }
+    table.recuperado-dinamico {
+      min-width: 780px;
+    }
+    table.resumen-cpo-table {
+      min-width: 560px;
+      margin-top: 1.15rem;
+    }
+    table.resumen-cpo-table th.resumen-header {
+      background: #EFF6FF;
+      color: var(--primary-dark);
+      font-size: 0.85rem;
+      padding: 8px;
+    }
+
+    .sub-box {
+      background: #F8FAFC;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 1rem;
+    }
+    .sub-box h4 {
+      color: var(--primary-dark);
+      font-size: 0.92rem;
+      margin-bottom: 0.8rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .actions-bar {
+      display: flex;
+      gap: 12px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      margin-top: 0.5rem;
+    }
+
+    .feedback-panel {
+      background: #0F172A;
+      color: #4ADE80;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 0.85rem;
+      display: none;
+      border: 1px solid #22C55E;
+      white-space: pre-wrap;
+    }
+    .feedback-panel.warn {
+      color: #FBBF24;
+      border-color: #F59E0B;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 1rem;
+    }
+    .modal-card {
+      background: #fff;
+      padding: 2rem;
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 410px;
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+    }
+    .modal-card.records-modal-card {
+      max-width: 1120px;
+      width: 96%;
+      max-height: 88vh;
+      overflow-y: auto;
+      text-align: left;
+      padding: 1.75rem;
+    }
+    .spinner {
+      border: 4px solid #f3f3f3;
+      border-top: 4px solid var(--primary-blue);
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 1rem;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+  <style>
+    .grid-4-top {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+    @media (max-width: 1024px) {
+      .grid-4-top { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .grid-4-top { grid-template-columns: 1fr; }
+    }
+    table.inv-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      min-width: 680px;
+      background: #fff;
+    }
+    table.inv-table th {
+      background: #F1F5F9;
+      color: var(--text-dark);
+      padding: 7px 6px;
+      font-weight: 700;
+      border: 1px solid var(--border-color);
+      text-align: center;
+      font-size: 0.75rem;
+      line-height: 1.25;
+    }
+    table.inv-table th.grp-cpo {
+      background: #EFF6FF;
+      color: var(--primary-dark);
+    }
+    table.inv-table th.grp-pko {
+      background: #F0FDF4;
+      color: #14532D;
+    }
+    table.inv-table th.sub-col {
+      background: #F8FAFC;
+      font-size: 0.73rem;
+    }
+    table.inv-table td {
+      padding: 5px 5px;
+      border: 1px solid var(--border-color);
+      text-align: center;
+      vertical-align: middle;
+    }
+    table.inv-table td.label-cell {
+      text-align: left;
+      font-weight: 600;
+      background: #F8FAFC;
+      color: var(--text-dark);
+      padding: 6px 10px;
+      white-space: nowrap;
+      min-width: 165px;
+    }
+    table.inv-table td input {
+      padding: 5px 6px;
+      font-size: 0.81rem;
+    }
+    table.inv-table tr.total-row td {
+      background: #F8FAFC;
+      font-weight: 700;
+    }
+    .calc-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.15rem;
+    }
+    @media (max-width: 720px) {
+      .calc-grid-2 { grid-template-columns: 1fr; }
+    }
+    .formula-hint {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+    .records-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+      min-width: 760px;
+    }
+    .records-table th, .records-table td {
+      border: 1px solid var(--border-color);
+      padding: 6px 8px;
+      text-align: left;
+      white-space: nowrap;
+    }
+    .records-table th {
+      background: #F1F5F9;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+    .badge-edit {
+      display: inline-block;
+      background: #FEF3C7;
+      color: #92400E;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 12px;
+      margin-left: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-left">
+      <img src="https://wppalmatec.azurewebsites.net/wp-content/uploads/2022/07/1-palmateclogo.png" onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex';">
+      <div id="logoFallback" class="logo-fallback">PALMATEC</div>
+      <div class="header-title">Control de Inventario y Calidad de Productos</div>
+    </div>
+
+    <div class="header-badges">
+      <div class="doc-badge">
+        <span><strong>Código:</strong> FR-IN-SI-CC-07 | <strong>Versión:</strong> 3 | <strong>Fecha:</strong> 15/6/2022 | <strong>Aprobado:</strong> J.Gamboa</span>
+      </div>
+
+    </div>
+  </header>
+
+  <section class="hero-banner-container">
+    <div class="hero-pattern"></div>
+    <div class="hero-content">
+      <h1>CONTROL DE INVENTARIO Y CALIDAD DE PRODUCTOS</h1>
+    </div>
+  </section>
+
+  <div class="main-container">
+
+    <!-- 1. Datos de Jornada -->
+    <div class="card">
+      <div class="card-header-flex">
+        <div>
+          <h3>Datos de Jornada <span id="editModeBadge" class="badge-edit" style="display:none;">Modo Edición</span></h3>
+        </div>
+
+      </div>
+
+      <div class="grid-4-top">
+        <div class="form-group">
+          <label for="fecha">FECHA *</label>
+          <input type="date" id="fecha" class="persist-field" required>
+        </div>
+        <div class="form-group">
+          <label for="hora">HORA</label>
+          <input type="time" id="hora" class="persist-field">
+        </div>
+        <div class="form-group">
+          <label for="produccionDel">PRODUCCION DEL</label>
+          <input type="date" id="produccionDel" class="persist-field">
+        </div>
+        <div class="form-group">
+          <label for="responsable">RESPONSABLE</label>
+          <input type="text" id="responsable" class="persist-field" placeholder="Nombre del responsable">
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Inventario y Calidad (CPO y PKO sin columna Diferencia) -->
+    <div class="card">
+      <div class="card-header-flex">
+        <h3>Inventario y Calidad por Producto</h3>
+      </div>
+
+      <div class="table-responsive">
+        <table class="inv-table" id="inventarioMatrizTable">
+          <thead>
+            <tr>
+              <th style="min-width: 175px;">PARÁMETRO</th>
+              <th class="grp-cpo">CPO (CRUDO DE PALMA)</th>
+              <th class="grp-pko">PKO (ACEITE DE PALMISTE)</th>
+            </tr>
+          </thead>
+          <tbody id="inventarioMatrizBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 3. Cálculo: Produccion TM, TMFFP y Extraccion -->
+    <div class="card">
+      <div class="card-header-flex">
+        <h3>Cálculo</h3>
+      </div>
+
+      <div class="calc-grid-2">
+        <div class="form-group">
+          <label for="produccionTm">Produccion TM</label>
+          <input type="number" step="0.001" id="produccionTm" readonly placeholder="0.000">
+        </div>
+
+        <div class="form-group">
+          <label for="tmffp">TMFFP</label>
+          <input type="number" step="0.001" id="tmffp" class="persist-field" placeholder="0.000">
+          <div class="formula-hint">Fruta procesada (TM)</div>
+        </div>
+
+        <div class="form-group">
+          <label for="extraccionPct">Extraccion (%)</label>
+          <input type="number" step="0.01" id="extraccionPct" readonly placeholder="0.00">
+        </div>
+      </div>
+
+      <div class="actions-bar" style="margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border-color);">
+        <button type="button" class="btn btn-outline" id="btnVerRegistros" onclick="abrirModalRegistros()">Ver registros</button>
+        <button type="button" class="btn" id="btnGuardarRegistro" onclick="guardarRegistro()">Guardar registro en Excel</button>
+      </div>
+    </div>
+
+
+
+    <div id="feedbackPanel" class="feedback-panel"></div>
+
+  </div>
+
+  <div class="modal-overlay" id="registrosModal" onclick="if(event.target===this) cerrarModalRegistros()">
+    <div class="modal-card records-modal-card">
+      <div id="recordsStickyTop" style="position:sticky; top:-1.75rem; z-index:20; background:#fff; padding-top:1rem; padding-bottom:6px; margin-top:-1rem; border-bottom:1px solid var(--border-color);">
+        <div class="card-header-flex" style="margin-bottom:0.65rem; padding-bottom:0.55rem;">
+          <h3>Registros Guardados (Ver y Modificar)</h3>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <button type="button" class="btn btn-outline" onclick="cargarRegistrosGuardados()">Actualizar lista</button>
+            <button type="button" class="btn btn-secondary" style="padding:7px 14px; font-size:0.82rem;" onclick="cerrarModalRegistros()">Cerrar</button>
+          </div>
+        </div>
+        <div id="recordsTopScroll" style="width:100%; overflow-x:auto; overflow-y:hidden; height:16px; border:1px solid var(--border-color); border-radius:6px; background:#F1F5F9;">
+          <div id="recordsTopScrollInner" style="height:1px;"></div>
+        </div>
+      </div>
+      <div class="table-responsive" id="recordsTableContainer">
+        <table class="records-table" id="recordsDataTable">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Fecha_registro</th>
+              <th>Hora</th>
+              <th>Dia_produccion</th>
+              <th>Responsable</th>
+              <th>Hora_cpo</th>
+              <th>Medida_cpo</th>
+              <th>Temp_cpo</th>
+              <th>Cant.anterior_cpo</th>
+              <th>Cant.actual_cpo</th>
+              <th>Acidez_cpo</th>
+              <th>humedad_cpo</th>
+              <th>aceite_desp_cpo</th>
+              <th>Hora_pko</th>
+              <th>Medida_pko</th>
+              <th>Temp_pko</th>
+              <th>Cant.anterior_pko</th>
+              <th>Cant.actual_pko</th>
+              <th>Acidez_pko</th>
+              <th>humedad_pko</th>
+              <th>aceite_desp_pko</th>
+              <th>Fruta_procesada</th>
+              <th>Produccion</th>
+              <th>Extraccion</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="registrosGuardadosBody">
+            <tr>
+              <td colspan="25" style="text-align:center; color:var(--text-muted);">No hay registros guardados todavía.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="syncModal">
+    <div class="modal-card">
+      <div class="spinner"></div>
+      <h3 style="color: var(--primary-blue); margin-bottom: 0.5rem;" id="syncModalTitle">Procesando...</h3>
+      <p style="color: var(--text-muted); font-size: 0.9rem;" id="syncModalText">Comunicando con el sistema...</p>
+    </div>
+  </div>
+
+  <script>
+    // Configure sus URLs HTTP POST de Power Automate vinculadas a SharePoint / Excel (Control_inventario -> Hoja1):
+    const FLOW_CREATE_URL = "https://default6f0898866713470696445eefd6431b.6b.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/08/workflows/4e8536028ada40399359895803b19df7/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=HlAUz87Tir13090eJe6R74exp6MVxhP0x_ufqhzznXA";
+    const FLOW_UPDATE_URL = "https://default6f0898866713470696445eefd6431b.6b.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/26/workflows/29ce09bc6ab7467fb6074f33a89942ef/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=eae5AvSJCTaA6NuY2iC5kmDa7smRd2vmxjReUBxJef8";
+    const FLOW_DELETE_URL = "https://default6f0898866713470696445eefd6431b.6b.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/03/workflows/519dc35ca7f84958ae0126688fb2b831/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=DtC9EfLoz4lh0UW424i361TNj1fULWxXE-CmH7prDUE";
+    const FLOW_LIST_URL = "https://default6f0898866713470696445eefd6431b.6b.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/26/workflows/5e8905505bd345e9890a44a6f35b96cd/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=5HyXe6tPG7X_prFcuFi_qRHihCNHuQGIE8O5RGX-15U";
+
+    const SHAREPOINT_CONFIG = {
+      archivo: "Control de inventario y calidad de productor.xlsx",
+      hoja: "Hoja1",
+      tabla: "Control_inventario",
+      codigo: "FR-IN-SI-CC-07",
+      version: 3
+    };
+
+    const STORAGE_DRAFT_CC07   = "palmatec_cc07_draft_v10";
+    const STORAGE_RECORDS_CC07 = "palmatec_cc07_records_v10";
+
+    let currentEditingId = "";
+
+    const SECCIONES = [
+      { key: "cpo", label: "CPO (CRUDO DE PALMA)" },
+      { key: "pko", label: "PKO (ACEITE DE PALMISTE)" }
+    ];
+
+    const FILAS_MATRIZ = [
+      { key: "hora", label: "HORA", type: "time", step: "", isNumeric: false },
+      { key: "medida_cm", label: "MEDIDA (CM)", type: "number", step: "0.01", isNumeric: true },
+      { key: "temp_c", label: "TEMP. (°C)", type: "number", step: "0.1", isNumeric: true },
+      { key: "cant_tm_anterior", label: "CANT. (TM) Anterior", type: "number", step: "0.001", isNumeric: true },
+      { key: "cant_tm_actual", label: "CANT. (TM) Actual", type: "number", step: "0.001", isNumeric: true },
+      { key: "acidez_pct", label: "ACIDEZ (%)", type: "number", step: "0.01", isNumeric: true },
+      { key: "humedad_pct", label: "HUMEDAD (%)", type: "number", step: "0.01", isNumeric: true },
+      { key: "aceite_despachado", label: "ACEITE DESPACHADO", type: "number", step: "0.001", isNumeric: true },
+      { key: "total", label: "Total", type: "number", step: "0.001", isNumeric: true, isTotalRow: true }
+    ];
+
+    function getTodayISO() {
+      const d = new Date();
+      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    }
+
+    function parseNum(v) {
+      if (v === "" || v === null || v === undefined) return null;
+      const n = parseFloat(v);
+      return Number.isFinite(n) ? n : null;
+    }
+
+    function fmtNum(n, dec = 3) {
+      return Number.isFinite(n) ? n.toFixed(dec) : "";
+    }
+
+    function buildMatrizBody(savedMatriz = {}) {
+      const tbody = document.getElementById("inventarioMatrizBody");
+      tbody.innerHTML = "";
+
+      FILAS_MATRIZ.forEach(rowCfg => {
+        const tr = document.createElement("tr");
+        if (rowCfg.isTotalRow) tr.className = "total-row";
+
+        let html = `<td class="label-cell">${rowCfg.label}</td>`;
+
+        if (rowCfg.isTotalRow) {
+          const pkoTotVal = (savedMatriz.pko && savedMatriz.pko.total && savedMatriz.pko.total.valor) || "";
+          html += `
+            <td style="background:#F8FAFC; color:var(--text-muted);">—</td>
+            <td><input type="number" step="0.001" readonly data-tot-pko="true" value="${pkoTotVal}" placeholder="0.000"></td>
+          `;
+        } else {
+          SECCIONES.forEach(sec => {
+            const secData = (savedMatriz[sec.key] && savedMatriz[sec.key][rowCfg.key]) || {};
+            const val = secData.valor ?? "";
+            const stepAttr = rowCfg.step ? ` step="${rowCfg.step}"` : "";
+            const ph = rowCfg.isNumeric ? "0.00" : "";
+            html += `
+              <td><input type="${rowCfg.type}"${stepAttr} data-sec="${sec.key}" data-row="${rowCfg.key}" data-col="valor" value="${val}" placeholder="${ph}"></td>
+            `;
+          });
+        }
+
+        tr.innerHTML = html;
+        tbody.appendChild(tr);
+      });
+
+      tbody.querySelectorAll("input:not([readonly])").forEach(inp => {
+        inp.addEventListener("input", () => {
+          recalculateAll();
+          syncDraft();
+        });
+        inp.addEventListener("change", () => {
+          recalculateAll();
+          syncDraft();
+        });
+      });
+    }
+
+    function recalculateAll() {
+      const tbody = document.getElementById("inventarioMatrizBody");
+
+      // 1. Total PKO = (CANT. (TM) Actual - CANT. (TM) Anterior) + ACEITE DESPACHADO (PKO)
+      const pkoCantAnt = parseNum(tbody.querySelector('input[data-sec="pko"][data-row="cant_tm_anterior"][data-col="valor"]')?.value);
+      const pkoCantAct = parseNum(tbody.querySelector('input[data-sec="pko"][data-row="cant_tm_actual"][data-col="valor"]')?.value);
+      const pkoDespVal = parseNum(tbody.querySelector('input[data-sec="pko"][data-row="aceite_despachado"][data-col="valor"]')?.value);
+      const aceiteDespachadoPko = pkoDespVal ?? 0;
+      const hasDespachadoPko = pkoDespVal !== null;
+      const totPkoCell = tbody.querySelector('input[data-tot-pko="true"]');
+
+      if (totPkoCell) {
+        if (pkoCantAnt !== null && pkoCantAct !== null) {
+          totPkoCell.value = fmtNum((pkoCantAct - pkoCantAnt) + aceiteDespachadoPko, 3);
+        } else if (pkoCantAct !== null) {
+          totPkoCell.value = fmtNum(pkoCantAct + aceiteDespachadoPko, 3);
+        } else if (hasDespachadoPko) {
+          totPkoCell.value = fmtNum(aceiteDespachadoPko, 3);
+        } else {
+          totPkoCell.value = "";
+        }
+      }
+
+      // 2. Produccion TM = (CANT. (TM) Actual - CANT. (TM) Anterior) + ACEITE DESPACHADO (CPO)
+      const cpoCantAnt = parseNum(tbody.querySelector('input[data-sec="cpo"][data-row="cant_tm_anterior"][data-col="valor"]')?.value);
+      const cpoCantAct = parseNum(tbody.querySelector('input[data-sec="cpo"][data-row="cant_tm_actual"][data-col="valor"]')?.value);
+      const cpoDespVal = parseNum(tbody.querySelector('input[data-sec="cpo"][data-row="aceite_despachado"][data-col="valor"]')?.value);
+      const aceiteDespachadoCpo = cpoDespVal ?? 0;
+      const hasDespachado = cpoDespVal !== null;
+      const prodInp = document.getElementById("produccionTm");
+
+      let prodNum = null;
+      if (cpoCantAnt !== null && cpoCantAct !== null) {
+        prodNum = (cpoCantAct - cpoCantAnt) + aceiteDespachadoCpo;
+        prodInp.value = fmtNum(prodNum, 3);
+      } else if (cpoCantAct !== null) {
+        prodNum = cpoCantAct + aceiteDespachadoCpo;
+        prodInp.value = fmtNum(prodNum, 3);
+      } else if (hasDespachado) {
+        prodNum = aceiteDespachadoCpo;
+        prodInp.value = fmtNum(prodNum, 3);
+      } else {
+        prodInp.value = "";
+      }
+
+      // 3. Extraccion (%) = (Produccion TM / TMFFP) * 100
+      const tmffpVal = parseNum(document.getElementById("tmffp").value);
+      const extInp = document.getElementById("extraccionPct");
+      if (prodNum !== null && tmffpVal !== null && tmffpVal !== 0) {
+        extInp.value = fmtNum((prodNum / tmffpVal) * 100, 2);
+      } else {
+        extInp.value = "";
+      }
+    }
+
+    function collectMatrizData() {
+      const tbody = document.getElementById("inventarioMatrizBody");
+      const out = { cpo: {}, pko: {} };
+      SECCIONES.forEach(sec => {
+        FILAS_MATRIZ.forEach(rowCfg => {
+          if (rowCfg.isTotalRow) {
+            if (sec.key === "pko") {
+              out.pko.total = {
+                valor: tbody.querySelector('input[data-tot-pko="true"]')?.value.trim() || ""
+              };
+            }
+          } else {
+            out[sec.key][rowCfg.key] = {
+              valor: tbody.querySelector(`input[data-sec="${sec.key}"][data-row="${rowCfg.key}"][data-col="valor"]`)?.value.trim() || ""
+            };
+          }
+        });
+      });
+      return out;
+    }
+
+    function toExcelRowObject(data) {
+      const m = data.matriz || {};
+      const cpo = m.cpo || {};
+      const pko = m.pko || {};
+      const calc = data.calculo || {};
+      return {
+        ID: data.id || "",
+        Fecha_registro: data.fecha || "",
+        Hora: data.hora || "",
+        Dia_produccion: data.produccion_del || "",
+        Responsable: data.responsable || "",
+        Hora_cpo: cpo.hora?.valor || "",
+        Medida_cpo: cpo.medida_cm?.valor ?? "",
+        Temp_cpo: cpo.temp_c?.valor ?? "",
+        "Cant.anterior_cpo": cpo.cant_tm_anterior?.valor ?? "",
+        "Cant.actual_cpo": cpo.cant_tm_actual?.valor ?? "",
+        Acidez_cpo: cpo.acidez_pct?.valor ?? "",
+        humedad_cpo: cpo.humedad_pct?.valor ?? "",
+        aceite_desp_cpo: cpo.aceite_despachado?.valor ?? "",
+        Hora_pko: pko.hora?.valor || "",
+        Medida_pko: pko.medida_cm?.valor ?? "",
+        Temp_pko: pko.temp_c?.valor ?? "",
+        "Cant.anterior_pko": pko.cant_tm_anterior?.valor ?? "",
+        "Cant.actual_pko": pko.cant_tm_actual?.valor ?? "",
+        Acidez_pko: pko.acidez_pct?.valor ?? "",
+        humedad_pko: pko.humedad_pct?.valor ?? "",
+        aceite_desp_pko: pko.aceite_despachado?.valor ?? "",
+        Fruta_procesada: calc.tmffp ?? "",
+        Produccion: calc.produccion_tm ?? "",
+        Extraccion: calc.extraccion_pct ?? ""
+      };
+    }
+
+    function normalizeNumberForInput(val) {
+      if (val === null || val === undefined || val === "") return "";
+      if (typeof val === "number") return Number.isFinite(val) ? String(val) : "";
+      let s = String(val).trim();
+      if (!s) return "";
+      // Replace decimal comma with dot (e.g. "87,1" -> "87.1", "1.234,56" -> "1234.56")
+      if (s.includes(",") && s.includes(".")) {
+        if (s.lastIndexOf(",") > s.lastIndexOf(".")) {
+          s = s.replace(/\./g, "").replace(",", ".");
+        } else {
+          s = s.replace(/,/g, "");
+        }
+      } else if (s.includes(",")) {
+        s = s.replace(",", ".");
+      }
+      const n = parseFloat(s);
+      return Number.isFinite(n) ? String(n) : "";
+    }
+
+    function normalizeDateForInput(val) {
+      if (val === null || val === undefined || val === "") return "";
+      const s = formatExcelDateDisplay(val).trim();
+      if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10);
+      const m = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
+      if (m) {
+        return `${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}`;
+      }
+      return s;
+    }
+
+    function normalizeTimeForInput(val) {
+      if (val === null || val === undefined || val === "") return "";
+      let s = formatExcelTimeDisplay(val).trim();
+      // Handle ISO datetime like "1899-12-30T14:30:00Z" or "2026-08-20T08:15:00"
+      const isoMatch = s.match(/T(\d{2}):(\d{2})/);
+      if (isoMatch) return `${isoMatch[1]}:${isoMatch[2]}`;
+      // Handle 12h format like "1:00 PM", "01:30:00 p. m.", "12:15 AM"
+      const ampmMatch = s.match(/^(\d{1,2}):(\d{2})(?::\d{2})?\s*(a\.?\s*m\.?|p\.?\s*m\.?)$/i);
+      if (ampmMatch) {
+        let hh = parseInt(ampmMatch[1], 10);
+        const mm = ampmMatch[2];
+        const mer = ampmMatch[3].toLowerCase().replace(/[^ap]/g, "");
+        if (mer === "p" && hh < 12) hh += 12;
+        if (mer === "a" && hh === 12) hh = 0;
+        return `${String(hh).padStart(2, "0")}:${mm}`;
+      }
+      // Handle 24h "H:MM" or "HH:MM:SS"
+      const h24Match = s.match(/^(\d{1,2}):(\d{2})(?::\d{2})?$/);
+      if (h24Match) {
+        return `${h24Match[1].padStart(2, "0")}:${h24Match[2]}`;
+      }
+      return s;
+    }
+
+    function pickExcelField(obj, ...candidates) {
+      if (!obj || typeof obj !== "object") return "";
+      for (const c of candidates) {
+        if (obj[c] !== undefined && obj[c] !== null && obj[c] !== "") return obj[c];
+      }
+      const normMap = {};
+      for (const k of Object.keys(obj)) {
+        const nk = k.toLowerCase().replace(/[_\s.\-]+/g, "");
+        normMap[nk] = obj[k];
+      }
+      for (const c of candidates) {
+        const nc = c.toLowerCase().replace(/[_\s.\-]+/g, "");
+        if (normMap[nc] !== undefined && normMap[nc] !== null && normMap[nc] !== "") return normMap[nc];
+      }
+      return "";
+    }
+
+    function normalizeMatrizForForm(m = {}) {
+      const cleanSec = (secObj = {}) => ({
+        hora: { valor: normalizeTimeForInput(secObj.hora?.valor ?? secObj.hora ?? "") },
+        medida_cm: { valor: normalizeNumberForInput(secObj.medida_cm?.valor ?? secObj.medida_cm ?? "") },
+        temp_c: { valor: normalizeNumberForInput(secObj.temp_c?.valor ?? secObj.temp_c ?? "") },
+        cant_tm_anterior: { valor: normalizeNumberForInput(secObj.cant_tm_anterior?.valor ?? secObj.cant_tm_anterior ?? "") },
+        cant_tm_actual: { valor: normalizeNumberForInput(secObj.cant_tm_actual?.valor ?? secObj.cant_tm_actual ?? "") },
+        acidez_pct: { valor: normalizeNumberForInput(secObj.acidez_pct?.valor ?? secObj.acidez_pct ?? "") },
+        humedad_pct: { valor: normalizeNumberForInput(secObj.humedad_pct?.valor ?? secObj.humedad_pct ?? "") },
+        aceite_despachado: { valor: normalizeNumberForInput(secObj.aceite_despachado?.valor ?? secObj.aceite_despachado ?? "") }
+      });
+      const pkoClean = cleanSec(m.pko || {});
+      if (m.pko && m.pko.total) {
+        pkoClean.total = { valor: normalizeNumberForInput(m.pko.total?.valor ?? m.pko.total ?? "") };
+      }
+      return {
+        cpo: cleanSec(m.cpo || {}),
+        pko: pkoClean
+      };
+    }
+
+    function fromExcelRowObject(raw) {
+      if (!raw) return null;
+      const base = raw.registro ? { ...raw.registro, id: raw.registro.id || raw.ID || raw.id } : raw;
+      if (base.matriz && base.calculo) {
+        return {
+          ...base,
+          id: String(base.id ?? base.ID ?? ""),
+          fecha: normalizeDateForInput(base.fecha ?? base.Fecha_registro ?? ""),
+          hora: normalizeTimeForInput(base.hora ?? base.Hora ?? ""),
+          produccion_del: normalizeDateForInput(base.produccion_del ?? base.Dia_produccion ?? ""),
+          responsable: String(base.responsable ?? base.Responsable ?? ""),
+          matriz: normalizeMatrizForForm(base.matriz),
+          calculo: {
+            tmffp: normalizeNumberForInput(base.calculo.tmffp ?? base.Fruta_procesada ?? ""),
+            produccion_tm: normalizeNumberForInput(base.calculo.produccion_tm ?? base.Produccion ?? ""),
+            extraccion_pct: normalizeNumberForInput(base.calculo.extraccion_pct ?? base.Extraccion ?? "")
+          }
+        };
+      }
+      return {
+        codigo: SHAREPOINT_CONFIG.codigo,
+        version: SHAREPOINT_CONFIG.version,
+        id: String(pickExcelField(base, "ID", "id")),
+        fecha: normalizeDateForInput(pickExcelField(base, "Fecha_registro", "fecha")),
+        hora: normalizeTimeForInput(pickExcelField(base, "Hora", "hora")),
+        produccion_del: normalizeDateForInput(pickExcelField(base, "Dia_produccion", "produccion_del")),
+        responsable: String(pickExcelField(base, "Responsable", "responsable") || ""),
+        matriz: {
+          cpo: {
+            hora: { valor: normalizeTimeForInput(pickExcelField(base, "Hora_cpo")) },
+            medida_cm: { valor: normalizeNumberForInput(pickExcelField(base, "Medida_cpo")) },
+            temp_c: { valor: normalizeNumberForInput(pickExcelField(base, "Temp_cpo")) },
+            cant_tm_anterior: { valor: normalizeNumberForInput(pickExcelField(base, "Cant.anterior_cpo", "Cant_anterior_cpo", "Cant_x002e_anterior_cpo")) },
+            cant_tm_actual: { valor: normalizeNumberForInput(pickExcelField(base, "Cant.actual_cpo", "Cant_actual_cpo", "Cant_x002e_actual_cpo")) },
+            acidez_pct: { valor: normalizeNumberForInput(pickExcelField(base, "Acidez_cpo")) },
+            humedad_pct: { valor: normalizeNumberForInput(pickExcelField(base, "humedad_cpo", "Humedad_cpo")) },
+            aceite_despachado: { valor: normalizeNumberForInput(pickExcelField(base, "aceite_desp_cpo")) }
+          },
+          pko: {
+            hora: { valor: normalizeTimeForInput(pickExcelField(base, "Hora_pko")) },
+            medida_cm: { valor: normalizeNumberForInput(pickExcelField(base, "Medida_pko")) },
+            temp_c: { valor: normalizeNumberForInput(pickExcelField(base, "Temp_pko")) },
+            cant_tm_anterior: { valor: normalizeNumberForInput(pickExcelField(base, "Cant.anterior_pko", "Cant_anterior_pko", "Cant_x002e_anterior_pko")) },
+            cant_tm_actual: { valor: normalizeNumberForInput(pickExcelField(base, "Cant.actual_pko", "Cant_actual_pko", "Cant_x002e_actual_pko")) },
+            acidez_pct: { valor: normalizeNumberForInput(pickExcelField(base, "Acidez_pko")) },
+            humedad_pct: { valor: normalizeNumberForInput(pickExcelField(base, "humedad_pko", "Humedad_pko")) },
+            aceite_despachado: { valor: normalizeNumberForInput(pickExcelField(base, "aceite_desp_pko")) }
+          }
+        },
+        calculo: {
+          tmffp: normalizeNumberForInput(pickExcelField(base, "Fruta_procesada", "tmffp")),
+          produccion_tm: normalizeNumberForInput(pickExcelField(base, "Produccion", "produccion_tm")),
+          extraccion_pct: normalizeNumberForInput(pickExcelField(base, "Extraccion", "extraccion_pct"))
+        }
+      };
+    }
+
+    function collectFormData() {
+      recalculateAll();
+      return {
+        codigo: SHAREPOINT_CONFIG.codigo,
+        version: SHAREPOINT_CONFIG.version,
+        id: currentEditingId,
+        fecha: document.getElementById("fecha").value,
+        hora: document.getElementById("hora").value,
+        produccion_del: document.getElementById("produccionDel").value,
+        responsable: document.getElementById("responsable").value.trim(),
+        matriz: collectMatrizData(),
+        calculo: {
+          produccion_tm: document.getElementById("produccionTm").value.trim(),
+          tmffp: document.getElementById("tmffp").value.trim(),
+          extraccion_pct: document.getElementById("extraccionPct").value.trim()
+        }
+      };
+    }
+
+    function syncDraft() {
+      localStorage.setItem(STORAGE_DRAFT_CC07, JSON.stringify(collectFormData()));
+    }
+
+    function applyDataToForm(d = {}) {
+      currentEditingId = d.id ? String(d.id) : "";
+      const today = getTodayISO();
+      document.getElementById("fecha").value = normalizeDateForInput(d.fecha) || today;
+      document.getElementById("hora").value = normalizeTimeForInput(d.hora);
+      document.getElementById("produccionDel").value = normalizeDateForInput(d.produccion_del) || today;
+      document.getElementById("responsable").value = d.responsable ?? "";
+
+      const calc = d.calculo || {};
+      document.getElementById("tmffp").value = normalizeNumberForInput(calc.tmffp);
+
+      buildMatrizBody(normalizeMatrizForForm(d.matriz || {}));
+      recalculateAll();
+
+      const isEdit = Boolean(currentEditingId);
+      document.getElementById("editModeBadge").style.display = isEdit ? "inline-block" : "none";
+      document.getElementById("btnGuardarRegistro").textContent = isEdit ? "Actualizar registro en Excel" : "Guardar registro en Excel";
+    }
+
+    function loadDraft() {
+      const raw = localStorage.getItem(STORAGE_DRAFT_CC07);
+      if (!raw) {
+        applyDataToForm({ fecha: getTodayISO(), produccion_del: getTodayISO() });
+      } else {
+        applyDataToForm(JSON.parse(raw));
+      }
+      renderRecordsTable(getLocalRecords());
+      if (FLOW_LIST_URL && FLOW_LIST_URL.trim() !== "") {
+        cargarRegistrosGuardados(true);
+      }
+    }
+
+    document.querySelectorAll(".persist-field").forEach(el => {
+      el.addEventListener("input", () => {
+        recalculateAll();
+        syncDraft();
+      });
+      el.addEventListener("change", () => {
+        recalculateAll();
+        syncDraft();
+      });
+    });
+
+    function nuevoRegistroLimpiar() {
+      currentEditingId = "";
+      localStorage.removeItem(STORAGE_DRAFT_CC07);
+      applyDataToForm({ fecha: getTodayISO(), produccion_del: getTodayISO() });
+      document.getElementById("fecha").focus();
+    }
+
+    function getLocalRecords() {
+      const raw = JSON.parse(localStorage.getItem(STORAGE_RECORDS_CC07) || "[]");
+      return Array.isArray(raw) ? raw.map(fromExcelRowObject).filter(Boolean) : [];
+    }
+
+    function formatExcelDateDisplay(val) {
+      if (val === null || val === undefined || val === "") return "";
+      const str = String(val).trim();
+      if (/^\d+(\.\d+)?$/.test(str)) {
+        const num = parseFloat(str);
+        if (num > 20000 && num < 80000) {
+          const utcDays = Math.floor(num - 25569);
+          const d = new Date(utcDays * 86400 * 1000);
+          const yyyy = d.getUTCFullYear();
+          const mm = String(d.getUTCMonth() + 1).padStart(2, "0");
+          const dd = String(d.getUTCDate()).padStart(2, "0");
+          return `${yyyy}-${mm}-${dd}`;
+        }
+      }
+      return str;
+    }
+
+    function formatExcelTimeDisplay(val) {
+      if (val === null || val === undefined || val === "") return "";
+      const str = String(val).trim();
+      if (/^\d+(\.\d+)?$/.test(str)) {
+        const num = parseFloat(str);
+        const frac = num >= 1 ? (num - Math.floor(num)) : num;
+        if (frac >= 0 && frac < 1 && (num < 1 || (num > 20000 && num < 80000))) {
+          const totalMins = Math.round(frac * 24 * 60);
+          const hh = String(Math.floor(totalMins / 60) % 24).padStart(2, "0");
+          const mi = String(totalMins % 60).padStart(2, "0");
+          return `${hh}:${mi}`;
+        }
+      }
+      return str;
+    }
+
+    function renderRecordsTable(records) {
+      const body = document.getElementById("registrosGuardadosBody");
+      if (!Array.isArray(records) || records.length === 0) {
+        body.innerHTML = '<tr><td colspan="25" style="text-align:center; color:var(--text-muted);">No hay registros guardados todavía.</td></tr>';
+        return;
+      }
+      body.innerHTML = records.map((rec, idx) => {
+        const c = rec.calculo || {};
+        const cpo = (rec.matriz && rec.matriz.cpo) || {};
+        const pko = (rec.matriz && rec.matriz.pko) || {};
+        const recId = String(rec.id || (idx + 1));
+        const extDisplay = c.extraccion_pct !== "" && c.extraccion_pct !== undefined ? `${c.extraccion_pct}%` : "0.00%";
+        return `
+          <tr>
+            <td><strong>${recId}</strong></td>
+            <td style="white-space:nowrap;">${formatExcelDateDisplay(rec.fecha || "")}</td>
+            <td style="white-space:nowrap;">${formatExcelTimeDisplay(rec.hora || "")}</td>
+            <td style="white-space:nowrap;">${formatExcelDateDisplay(rec.produccion_del || "")}</td>
+            <td>${rec.responsable || ""}</td>
+            <td>${formatExcelTimeDisplay(cpo.hora?.valor ?? "")}</td>
+            <td>${cpo.medida_cm?.valor ?? ""}</td>
+            <td>${cpo.temp_c?.valor ?? ""}</td>
+            <td>${cpo.cant_tm_anterior?.valor ?? ""}</td>
+            <td>${cpo.cant_tm_actual?.valor ?? ""}</td>
+            <td>${cpo.acidez_pct?.valor ?? ""}</td>
+            <td>${cpo.humedad_pct?.valor ?? ""}</td>
+            <td>${cpo.aceite_despachado?.valor ?? ""}</td>
+            <td>${formatExcelTimeDisplay(pko.hora?.valor ?? "")}</td>
+            <td>${pko.medida_cm?.valor ?? ""}</td>
+            <td>${pko.temp_c?.valor ?? ""}</td>
+            <td>${pko.cant_tm_anterior?.valor ?? ""}</td>
+            <td>${pko.cant_tm_actual?.valor ?? ""}</td>
+            <td>${pko.acidez_pct?.valor ?? ""}</td>
+            <td>${pko.humedad_pct?.valor ?? ""}</td>
+            <td>${pko.aceite_despachado?.valor ?? ""}</td>
+            <td>${c.tmffp ?? ""}</td>
+            <td>${c.produccion_tm ?? ""}</td>
+            <td>${c.extraccion_pct ?? ""}</td>
+            <td style="white-space:nowrap; display:flex; gap:6px;">
+              <button type="button" class="btn btn-outline" style="padding:5px 10px; font-size:0.78rem;" onclick="editarRegistro('${recId}')">Modificar</button>
+              <button type="button" class="btn-danger-sm" onclick="eliminarRegistro('${recId}')">Eliminar</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+      syncRecordsTopScrollbar();
+    }
+
+    function syncRecordsTopScrollbar() {
+      const topScroll = document.getElementById("recordsTopScroll");
+      const topInner = document.getElementById("recordsTopScrollInner");
+      const tableEl = document.getElementById("recordsDataTable");
+      const containerEl = document.getElementById("recordsTableContainer");
+      if (!topScroll || !topInner || !tableEl || !containerEl) return;
+      topInner.style.width = tableEl.scrollWidth + "px";
+      topScroll.scrollLeft = containerEl.scrollLeft;
+    }
+
+    (function initRecordsTopScrollSync() {
+      const topScroll = document.getElementById("recordsTopScroll");
+      const containerEl = document.getElementById("recordsTableContainer");
+      if (!topScroll || !containerEl) return;
+      let isSyncing = false;
+      topScroll.addEventListener("scroll", function() {
+        if (isSyncing) return;
+        isSyncing = true;
+        containerEl.scrollLeft = topScroll.scrollLeft;
+        isSyncing = false;
+      });
+      containerEl.addEventListener("scroll", function() {
+        if (isSyncing) return;
+        isSyncing = true;
+        topScroll.scrollLeft = containerEl.scrollLeft;
+        isSyncing = false;
+      });
+      window.addEventListener("resize", syncRecordsTopScrollbar);
+    })();
+
+    function abrirModalRegistros() {
+      renderRecordsTable(getLocalRecords());
+      document.getElementById("registrosModal").style.display = "flex";
+      requestAnimationFrame(syncRecordsTopScrollbar);
+    }
+
+    function cerrarModalRegistros() {
+      document.getElementById("registrosModal").style.display = "none";
+    }
+
+    function editarRegistro(recId) {
+      const records = getLocalRecords();
+      const found = records.find((item, i) => String(item.id || (i + 1)) === String(recId));
+      if (!found) {
+        alert("Registro no encontrado.");
+        return;
+      }
+      cerrarModalRegistros();
+      applyDataToForm({ ...found, id: String(found.id || recId) });
+      syncDraft();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    async function eliminarRegistro(recId) {
+      const records = getLocalRecords();
+      const target = records.find((item, i) => String(item.id || (i + 1)) === String(recId));
+      if (!target) {
+        alert("Registro no encontrado.");
+        return;
+      }
+      const confirmar = confirm(`¿Seguro que desea eliminar el registro #${recId} del Excel en SharePoint?`);
+      if (!confirmar) return;
+
+      const payload = {
+        accion: "eliminar",
+        archivo: SHAREPOINT_CONFIG.archivo,
+        hoja: SHAREPOINT_CONFIG.hoja,
+        tabla: SHAREPOINT_CONFIG.tabla,
+        id: String(recId),
+        fila: toExcelRowObject(target)
+      };
+
+      showSyncModal("Eliminando registro...", `Eliminando registro #${recId} del Excel en SharePoint...`);
+
+      let msg = "";
+      let isWarn = false;
+
+      try {
+        const delUrl = (FLOW_DELETE_URL && FLOW_DELETE_URL.trim() !== "") ? FLOW_DELETE_URL : FLOW_UPDATE_URL;
+        if (delUrl && delUrl.trim() !== "") {
+          await postJson(delUrl, payload);
+          msg = `Registro #${recId} eliminado del Excel en SharePoint.`;
+        } else {
+          msg = `Registro #${recId} eliminado localmente (configure FLOW_DELETE_URL para sincronizar con SharePoint).`;
+        }
+      } catch (err) {
+        isWarn = true;
+        msg = `Eliminado localmente (#${recId}), pero ocurrió un error con Power Automate: ${err.message}`;
+      } finally {
+        const updated = records.filter((item, i) => String(item.id || (i + 1)) !== String(recId));
+        localStorage.setItem(STORAGE_RECORDS_CC07, JSON.stringify(updated));
+        renderRecordsTable(updated);
+        if (String(currentEditingId) === String(recId)) {
+          localStorage.removeItem(STORAGE_DRAFT_CC07);
+          applyDataToForm({ fecha: getTodayISO(), produccion_del: getTodayISO() });
+        }
+        hideSyncModal();
+        showFeedback(msg, isWarn);
+      }
+    }
+
+    function showSyncModal(title, text) {
+      document.getElementById("syncModalTitle").textContent = title;
+      document.getElementById("syncModalText").textContent = text;
+      document.getElementById("syncModal").style.display = "flex";
+    }
+
+    function hideSyncModal() {
+      document.getElementById("syncModal").style.display = "none";
+    }
+
+    function showFeedback(msg, isWarning = false) {
+      const panel = document.getElementById("feedbackPanel");
+      panel.style.display = "block";
+      panel.className = isWarning ? "feedback-panel warn" : "feedback-panel";
+      panel.textContent = msg;
+    }
+
+    async function postJson(url, payload) {
+      const controller = new AbortController();
+      const tid = setTimeout(() => controller.abort(), 20000);
+      try {
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+          signal: controller.signal
+        });
+        clearTimeout(tid);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const txt = await res.text();
+        try { return JSON.parse(txt); } catch { return { ok: true }; }
+      } catch (err) {
+        clearTimeout(tid);
+        throw err;
+      }
+    }
+
+    async function cargarRegistrosGuardados(silent = false) {
+      const localRecs = getLocalRecords();
+      if (!FLOW_LIST_URL || FLOW_LIST_URL.trim() === "") {
+        renderRecordsTable(localRecs);
+        return;
+      }
+      if (!silent) {
+        showSyncModal("Consultando Excel en SharePoint...", "Obteniendo filas desde Power Automate...");
+      }
+      try {
+        const resp = await postJson(FLOW_LIST_URL, {
+          accion: "listar",
+          archivo: SHAREPOINT_CONFIG.archivo,
+          hoja: SHAREPOINT_CONFIG.hoja,
+          tabla: SHAREPOINT_CONFIG.tabla,
+          codigo: SHAREPOINT_CONFIG.codigo
+        });
+        const rawList = Array.isArray(resp) ? resp : (resp.registros || resp.filas || resp.value || []);
+        const normalized = rawList.map(fromExcelRowObject).filter(Boolean);
+        if (normalized.length > 0 || rawList.length === 0) {
+          localStorage.setItem(STORAGE_RECORDS_CC07, JSON.stringify(normalized));
+          renderRecordsTable(normalized);
+          if (!silent) {
+            showFeedback(`Lista actualizada desde SharePoint: ${normalized.length} registros cargados.`, false);
+          }
+        } else {
+          renderRecordsTable(localRecs);
+        }
+      } catch (err) {
+        renderRecordsTable(localRecs);
+        if (!silent) {
+          showFeedback(`Mostrando caché local (error al consultar SharePoint: ${err.message})`, true);
+        }
+      } finally {
+        if (!silent) hideSyncModal();
+      }
+    }
+
+    async function guardarRegistro() {
+      const fecha = document.getElementById("fecha").value;
+      if (!fecha) {
+        alert("Por favor ingrese la FECHA.");
+        document.getElementById("fecha").focus();
+        return;
+      }
+
+      const data = collectFormData();
+      const records = getLocalRecords();
+      const isUpdating = Boolean(data.id);
+      const maxExistingId = records.reduce((maxVal, r, idx) => {
+        const num = parseInt(r.id ?? (idx + 1), 10);
+        return Number.isFinite(num) && num > maxVal ? num : maxVal;
+      }, 343);
+      const recordId = isUpdating ? String(data.id) : String(maxExistingId + 1);
+      data.id = recordId;
+
+      const excelRow = toExcelRowObject(data);
+
+      const payload = {
+        accion: isUpdating ? "actualizar" : "crear",
+        archivo: SHAREPOINT_CONFIG.archivo,
+        hoja: SHAREPOINT_CONFIG.hoja,
+        tabla: SHAREPOINT_CONFIG.tabla,
+        id: recordId,
+        fila: excelRow,
+        registro: data
+      };
+
+      showSyncModal(
+        isUpdating ? "Actualizando en SharePoint..." : "Guardando en SharePoint...",
+        `Registro #${recordId} -> ${SHAREPOINT_CONFIG.archivo} (${SHAREPOINT_CONFIG.tabla})...`
+      );
+
+      let msg = "";
+      let isWarn = false;
+
+      try {
+        const targetUrl = isUpdating ? (FLOW_UPDATE_URL || FLOW_CREATE_URL) : FLOW_CREATE_URL;
+        if (targetUrl && targetUrl.trim() !== "") {
+          await postJson(targetUrl, payload);
+          msg = `Registro #${recordId} ${isUpdating ? "actualizado" : "guardado"} en Excel (SharePoint).`;
+        } else {
+          msg = `Registro #${recordId} ${isUpdating ? "actualizado" : "guardado"} localmente (configure FLOW_CREATE_URL / FLOW_UPDATE_URL para SharePoint).`;
+        }
+      } catch (err) {
+        isWarn = true;
+        msg = `Guardado localmente (#${recordId}), pero ocurrió un error con Power Automate: ${err.message}`;
+      } finally {
+        const existingIdx = records.findIndex(r => String(r.id) === String(recordId));
+        if (existingIdx >= 0) {
+          records[existingIdx] = data;
+        } else {
+          records.unshift(data);
+        }
+        localStorage.setItem(STORAGE_RECORDS_CC07, JSON.stringify(records));
+        renderRecordsTable(records);
+
+        localStorage.removeItem(STORAGE_DRAFT_CC07);
+        applyDataToForm({ fecha: getTodayISO(), produccion_del: getTodayISO() });
+        hideSyncModal();
+        showFeedback(msg, isWarn);
+      }
+    }
+
+
+    // Cerrar ventana de registros con tecla Escape y navegación con Enter
+    document.addEventListener("keydown", function(e) {
+      if (e.key === "Escape") {
+        const regModal = document.getElementById("registrosModal");
+        if (regModal && regModal.style.display === "flex") {
+          cerrarModalRegistros();
+          return;
+        }
+      }
+      if (e.key !== "Enter") return;
+      const target = e.target;
+      if (!target || target.tagName !== "INPUT" || target.readOnly) return;
+
+      e.preventDefault();
+
+      // Si está dentro de la tabla matriz, bajar al siguiente cuadro editable de la misma columna (CPO o PKO)
+      const sec = target.getAttribute("data-sec");
+      if (sec) {
+        const tbody = document.getElementById("inventarioMatrizBody");
+        const colInputs = Array.from(tbody.querySelectorAll(`input[data-sec="${sec}"]:not([readonly])`));
+        const idx = colInputs.indexOf(target);
+        if (idx >= 0 && idx < colInputs.length - 1) {
+          colInputs[idx + 1].focus();
+          if (colInputs[idx + 1].select) colInputs[idx + 1].select();
+          return;
+        }
+        // Si llegó al final de CPO, saltar al primer cuadro editable de PKO; si es PKO, saltar a Tarros Procesados
+        if (sec === "cpo") {
+          const pkoFirst = tbody.querySelector('input[data-sec="pko"]:not([readonly])');
+          if (pkoFirst) {
+            pkoFirst.focus();
+            if (pkoFirst.select) pkoFirst.select();
+            return;
+          }
+        }
+        const tmffpEl = document.getElementById("tmffp");
+        if (tmffpEl) {
+          tmffpEl.focus();
+          if (tmffpEl.select) tmffpEl.select();
+          return;
+        }
+      }
+
+      // Para cualquier otro campo editable del formulario, avanzar al siguiente cuadro editable
+      const allEditable = Array.from(document.querySelectorAll("input:not([readonly]):not([type='hidden']):not([disabled])"));
+      const pos = allEditable.indexOf(target);
+      if (pos >= 0 && pos < allEditable.length - 1) {
+        allEditable[pos + 1].focus();
+        if (allEditable[pos + 1].select) allEditable[pos + 1].select();
+      }
+    });
+
+    loadDraft();
+  </script>
+</body>
+</html>
